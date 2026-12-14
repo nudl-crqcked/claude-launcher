@@ -1,0 +1,73 @@
+:root { --accent: #7c4dff; --accent-2: #a16bff; --text: #f3eefe; --text-2: #b9add6; --bg: #120a22; --card: rgba(255,255,255,.07); }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+button { font: inherit; color: inherit; background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 8px 12px; }
+button.primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border: 0; font-weight: 600; }
+button:active { transform: scale(.97); }
+input { font: inherit; color: var(--text); background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 12px; width: 100%; }
+[hidden] { display: none !important; }
+
+body { background: radial-gradient(ellipse 90% 420px at 50% 0, rgba(124,77,255,.35), transparent 100%) no-repeat, var(--bg); -webkit-text-size-adjust: 100%; }
+#connect { max-width: 440px; margin: 0 auto; padding: calc(32px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left)); text-align: center; min-height: 100%; }
+button, input, summary { touch-action: manipulation; }
+/* iPad: Anmeldung mittig und etwas größer */
+@media (min-width: 700px) and (min-height: 700px) {
+  #connect { max-width: 480px; padding-top: max(10vh, calc(32px + env(safe-area-inset-top))); }
+  #connect .logo { width: 104px; height: 104px; }
+  h1 { font-size: 30px; }
+}
+/* Handy quer: Logo links, Eingaben rechts, damit alles ohne viel Scrollen passt */
+@media (orientation: landscape) and (max-height: 520px) {
+  #connect { max-width: 860px; display: flex; gap: 32px; align-items: flex-start; text-align: left; padding-top: calc(16px + env(safe-area-inset-top)); }
+  #connect .head { flex: 0 0 200px; position: sticky; top: 16px; text-align: center; }
+  #connect .logo { width: 64px; height: 64px; }
+  #connect .panel { flex: 1; min-width: 0; }
+}
+.logo { width: 84px; height: 84px; }
+h1 { margin: 8px 0 0; font-size: 24px; }
+.sub { color: var(--text-2); margin: 4px 0 24px; }
+form#connectForm { display: grid; gap: 14px; text-align: left; }
+form#connectForm label { display: grid; gap: 6px; color: var(--text-2); font-size: 14px; }
+form#connectForm label.check { display: flex; align-items: center; gap: 8px; }
+form#connectForm label.check input { width: auto; }
+form#connectForm button { padding: 14px; font-size: 17px; }
+#recent { display: grid; gap: 8px; margin-bottom: 18px; }
+#recent .add { justify-content: center; color: var(--text-2); }
+#recent button { text-align: left; display: flex; justify-content: space-between; }
+#recent small { color: var(--text-2); }
+.help { text-align: left; margin-top: 22px; color: var(--text-2); font-size: 14px; }
+.help summary { color: var(--text); cursor: pointer; }
+.help li { margin: 6px 0; }
+
+#view { position: fixed; inset: 0; background: #000; }
+#stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+#video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; pointer-events: none; }
+#bar { position: absolute; top: env(safe-area-inset-top); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 6px; padding: 4px; background: rgba(20,12,36,.8); border-radius: 12px; backdrop-filter: blur(8px); max-width: calc(100% - 12px); }
+#bar button { padding: 6px 10px; min-width: 38px; }
+#title { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 30vw; padding: 0 4px; }
+#screens { display: flex; gap: 4px; }
+#screens button.active { background: var(--accent); }
+#keys { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); background: rgba(20,12,36,.92); }
+#textForm { display: flex; gap: 6px; }
+#textForm input { padding: 10px; }
+.keyrow { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; }
+.keyrow button { flex: none; padding: 8px 10px; font-size: 14px; }
+#menu { position: absolute; right: calc(8px + env(safe-area-inset-right)); top: calc(52px + env(safe-area-inset-top)); display: grid; gap: 6px; padding: 8px; background: rgba(20,12,36,.95); border-radius: 12px; width: min(280px, calc(100% - 16px)); max-height: calc(100% - 64px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow: auto; }
+#menu button { text-align: left; }
+#menu button.active { border-color: var(--accent-2); }
+#menu .help { margin-top: 4px; }
+#notice { position: absolute; left: 50%; bottom: 20%; transform: translateX(-50%); background: rgba(20,12,36,.92); padding: 10px 14px; border-radius: 10px; font-size: 14px; max-width: 90%; text-align: center; }
+#status { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(10,5,20,.75); padding: 20px; z-index: 10; }
+#status .box { background: #22163a; border-radius: 14px; padding: 20px; max-width: 380px; text-align: center; white-space: pre-line; }
+#status .box button { margin-top: 14px; min-width: 120px; }
+#recent .any { padding: 14px; font-size: 16px; justify-content: center; }
+.recent-title { color: var(--text-2); font-size: 13px; text-align: left; margin-top: 6px; }
+.pc-row { display: flex; gap: 6px; }
+.pc-row > button:first-child { flex: 1; text-align: left; display: flex; justify-content: space-between; }
+.pc-row small { color: var(--text-2); }
+.pc-row .star { min-width: 46px; font-size: 18px; color: var(--text-2); }
+.pc-row .star.on { color: #ffcc4d; }
+
+/* Tresor beim Freund merken (Link aus Kivora) */
+.gast-add { display: grid; gap: 10px; margin-bottom: 14px; padding: 12px; border-radius: 12px; background: rgba(124, 77, 255, .14); }
+.gast-add p { margin: 0; font-size: 14px; line-height: 1.4; }

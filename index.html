@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; media-src 'self' blob: mediastream:; connect-src 'self' https://*.peerjs.com wss://*.peerjs.com ws://localhost:* http://localhost:* ws://127.0.0.1:* http://127.0.0.1:*; manifest-src 'self'; frame-src 'self' about: data: blob:">
+  <meta name="theme-color" content="#1b1030">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kivora">
+  <title>Kivora Handy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Verbinden -->
+  <main id="connect">
+    <div class="head">
+      <img src="icon.png" alt="" class="logo">
+      <h1>Kivora</h1>
+      <p class="sub">Dein Launcher auf dem Handy</p>
+    </div>
+    <div class="panel">
+    <div id="recent"></div>
+    <form id="connectForm" autocomplete="on">
+      <label>ID des PCs
+        <input id="pcId" inputmode="numeric" autocomplete="off" placeholder="123 456 789" required>
+      </label>
+      <label>Passwort
+        <input id="pcPw" type="password" autocomplete="current-password" placeholder="Passwort für unbeaufsichtigten Zugriff">
+      </label>
+      <label class="check"><input type="checkbox" id="remember" checked> Auf diesem Handy merken</label>
+      <button type="submit" class="primary" id="btnConnect" data-mode="app">Launcher öffnen</button>
+      <button type="submit" id="btnScreen" data-mode="screen">Nur den PC-Bildschirm ansehen</button>
+    </form>
+    <details class="help">
+      <summary>So richtest du es ein</summary>
+      <ol>
+        <li>Am PC in Kivora: <b>Einstellungen → Fernwartung</b>. „Eingehende Verbindungen erlauben“ einschalten und ein <b>Passwort für unbeaufsichtigten Zugriff</b> setzen.</li>
+        <li>Die <b>ID</b> steht in Kivora unter <b>Fernwartung</b> („Deine ID“).</li>
+        <li>ID und Passwort hier eintragen und „Kivora öffnen“ tippen. Dann hast du Chat, Mail, Vibe Coding, Agents, Teamraum und Einstellungen am Handy, alles läuft auf deinem PC.</li>
+        <li>„Nur den PC-Bildschirm ansehen“ zeigt den ganzen Bildschirm, wie bei der Fernwartung.</li>
+        <li>Als App aufs Handy: im Browser-Menü <b>„Zum Startbildschirm hinzufügen“</b> (iPhone: Teilen-Knopf → „Zum Home-Bildschirm“).</li>
+      </ol>
+      <p>Der PC muss an sein und Kivora laufen (auch im Hintergrund). Funktioniert über das Internet, nicht nur im WLAN.</p>
+      <p>Ist dein PC aus, kann die App deinen <b>Tresor auf dem PC eines Freundes</b> öffnen (Mail, Chat, Notizen, Kalender). Einrichten in Kivora unter <b>Einstellungen → Ersatz-PC bei Freunden → Aufs Handy</b>.</p>
+    </details>
+    </div>
+  </main>
+
+  <!-- Bildschirm -->
+  <section id="view" hidden>
+    <div id="stage"><video id="video" autoplay playsinline muted></video></div>
+    <div id="bar">
+      <button id="btnDisconnect" title="Trennen">✕</button>
+      <span id="title">Verbinde …</span>
+      <div id="screens"></div>
+      <button id="btnZoomReset" title="Zoom zurücksetzen" hidden>1:1</button>
+      <button id="btnKeyboard" title="Tastatur">⌨</button>
+      <button id="btnMenu" title="Mehr">⋯</button>
+    </div>
+    <div id="keys" hidden>
+      <form id="textForm">
+        <input id="textIn" placeholder="Text eintippen, dann Senden" autocomplete="off" autocapitalize="off" enterkeyhint="send">
+        <button type="submit" class="primary">Senden</button>
+      </form>
+      <div class="keyrow">
+        <button data-key="Enter">Enter</button>
+        <button data-key="Backspace">⌫</button>
+        <button data-key="Delete">Entf</button>
+        <button data-key="Tab">Tab</button>
+        <button data-key="Escape">Esc</button>
+        <button data-key="MetaLeft">Win</button>
+        <button data-key="ArrowLeft">←</button>
+        <button data-key="ArrowUp">↑</button>
+        <button data-key="ArrowDown">↓</button>
+        <button data-key="ArrowRight">→</button>
+        <button data-combo="ControlLeft+KeyC">Strg+C</button>
+        <button data-combo="ControlLeft+KeyZ">Strg+Z</button>
+        <button data-combo="AltLeft+Tab">Alt+Tab</button>
+        <button data-combo="AltLeft+F4">Alt+F4</button>
+      </div>
+    </div>
+    <div id="menu" hidden>
+      <button data-q="smooth">Flüssig (weniger Daten)</button>
+      <button data-q="sharp">Scharf (bessere Schrift)</button>
+      <button id="btnScrollUp">Nach oben scrollen</button>
+      <button id="btnScrollDown">Nach unten scrollen</button>
+      <button id="btnRightClick">Nächstes Tippen = Rechtsklick</button>
+      <button id="btnCopyClip" hidden>Text vom PC kopieren</button>
+      <button id="btnFullscreen">Vollbild</button>
+      <details class="help"><summary>Bedienung</summary>
+        <ul>
+          <li>Tippen = Klick, zweimal schnell = Doppelklick</li>
+          <li>Lange drücken = Rechtsklick</li>
+          <li>Ein Finger ziehen = mit gedrückter Maus ziehen</li>
+          <li>Zwei Finger auseinander = heranzoomen, dann mit zwei Fingern verschieben</li>
+          <li>Zwei Finger hoch/runter (ohne Zoom) = scrollen</li>
+          <li>Tipp: Handy quer halten</li>
+        </ul>
+      </details>
+    </div>
+    <div id="notice" hidden></div>
+  </section>
+
+  <div id="status" hidden><div class="box"><div id="statusText"></div><button id="btnStatusOk" class="primary">OK</button></div></div>
+
+  <script src="peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Kivora Handy",
+  "short_name": "Kivora",
+  "description": "Deinen PC mit Kivora vom Handy aus sehen und steuern",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#120a22",
+  "theme_color": "#1b1030",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
